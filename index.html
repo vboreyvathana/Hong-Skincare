@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hong Skincare | Authentic Curated Skincare in Cambodia</title>
+
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            linen: '#F2EDE6',
+            sage: {
+              DEFAULT: '#6B8E7B',
+              dark: '#557363',
+              light: '#E9F0EC',
+            },
+            blush: {
+              DEFAULT: '#C89D8B',
+              light: '#F5EBE6',
+              dark: '#A97E6C',
+            },
+            charcoal: {
+              DEFAULT: '#2C2A29',
+              muted: '#5D5956',
+              soft: '#8A847F',
+            },
+            sand: '#E6DFD5',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 40px -15px rgba(44, 42, 41, 0.08)',
+            card: '0 6px 24px -10px rgba(44, 42, 41, 0.07)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle organic background texture */
+    body {
+      background-color: #FAF8F5;
+      color: #2C2A29;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth fade-in animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+
+    /* Custom subtle glass effect for sticky header */
+    .glass-nav {
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Smooth hover lift for cards */
+    .collection-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, opacity 0.3s ease;
+    }
+    .collection-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Toast slide-in animation */
+    @keyframes toastIn {
+      from { transform: translate(-50%, 24px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-visible {
+      animation: toastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans text-charcoal selection:bg-sage/20 selection:text-charcoal overflow-x-hidden">
+
+  <!-- ======================== -->
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <!-- ======================== -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-sand/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-sage-light flex items-center justify-center border border-sage/20 group-hover:bg-sage group-hover:text-white transition-colors duration-300">
+            <!-- Minimalist Lotus SVG Icon -->
+            <svg class="w-5 h-5 text-sage group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c2.5 3.5 4 7 4 10a4 4 0 0 1-8 0c0-3 1.5-6.5 4-10Z"/>
+              <path d="M12 13c-2.5 0-5.5-1.5-8-4 0 4.5 2.5 8 8 8s8-3.5 8-8c-2.5 2.5-5.5 4-8 4Z"/>
+              <path d="M4 20h16"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl sm:text-2xl tracking-tight font-medium text-charcoal leading-none">Hong Skincare</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-charcoal-soft mt-1">Phnom Penh Skincare</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-muted">
+          <a href="#home" class="hover:text-sage transition-colors py-1">Home</a>
+          <a href="#collections" class="hover:text-sage transition-colors py-1">Collections</a>
+          <a href="#why-us" class="hover:text-sage transition-colors py-1">Why Us</a>
+          <a href="#consultation" class="hover:text-sage transition-colors py-1">Consultation</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="tel:+85581428176" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-white text-sm font-medium hover:bg-sage-dark transition-all duration-300 shadow-sm hover:shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            081 428 176
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full text-charcoal hover:bg-linen transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-sand/70 bg-ivory/98">
+      <div class="px-4 py-5 space-y-2 flex flex-col">
+        <a href="#home" class="mobile-nav-link px-4 py-3 rounded-2xl text-charcoal hover:bg-linen transition-colors font-medium">Home</a>
+        <a href="#collections" class="mobile-nav-link px-4 py-3 rounded-2xl text-charcoal hover:bg-linen transition-colors font-medium">Collections</a>
+        <a href="#why-us" class="mobile-nav-link px-4 py-3 rounded-2xl text-charcoal hover:bg-linen transition-colors font-medium">Why Us</a>
+        <a href="#consultation" class="mobile-nav-link px-4 py-3 rounded-2xl text-charcoal hover:bg-linen transition-colors font-medium">Skin Consultation</a>
+        <div class="pt-2">
+          <a href="tel:+85581428176" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-sage text-white font-medium hover:bg-sage-dark transition-colors">
+            Call 081 428 176
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== -->
+    <!-- 2. HERO SECTION          -->
+    <!-- ======================== -->
+    <section id="home" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+      <!-- Subtle decorative background blobs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sage/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-blush/15 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-light border border-sage/20 text-sage-dark text-xs font-medium tracking-wide animate-fade-up">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+              Curated in Phnom Penh • 100% Authentic
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-charcoal leading-[1.12] tracking-tight animate-fade-up delay-100">
+              Thoughtful skincare for <span class="italic text-sage">Cambodia’s</span> warm climate.
+            </h1>
+
+            <!-- Exact Concise Brand Intro Copy (under 150 words) -->
+            <p class="text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-2xl animate-fade-up delay-200">
+              We sell authentic, curated skincare products from Korea (K-Beauty), Japan (J-Beauty), China (C-Beauty), and local Cambodian brands. Every formula is handpicked to be genuine, gentle, and effective for all skin types—specially chosen to thrive in Cambodia's warm, humid climate. Whether you're tackling oiliness, dryness, or dullness, your healthy glow starts here. Have questions about your routine? Send us a message anytime for a friendly, personalized skin consultation!
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-1 animate-fade-up delay-300">
+              <a href="#consultation" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-sage text-white text-sm sm:text-base font-medium hover:bg-sage-dark transition-all duration-300 shadow-soft hover:shadow-md">
+                <span>Book a Free Consultation</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#collections" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-transparent border border-charcoal/20 text-charcoal text-sm sm:text-base font-medium hover:border-sage hover:text-sage transition-all duration-300">
+                Explore Collections
+              </a>
+            </div>
+
+            <!-- Subtle Cambodia Hashtags -->
+            <div class="pt-4 border-t border-sand/80 animate-fade-up delay-300">
+              <p class="text-xs leading-relaxed text-charcoal-soft tracking-wide flex flex-wrap gap-x-2.5 gap-y-1">
+                <span>#CambodiaSkincare</span>
+                <span>#PhnomPenhBeauty</span>
+                <span>#KBeautyCambodia</span>
+                <span>#JBeautyCambodia</span>
+                <span>#CBeautyCambodia</span>
+                <span>#SupportLocalCambodia</span>
+                <span>#GlowingSkinKH</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual Botanical Composition -->
+          <div class="lg:col-span-5 animate-fade-up delay-200">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Main Arched Botanical Card -->
+              <div class="relative rounded-t-[160px] rounded-b-[32px] overflow-hidden bg-gradient-to-br from-[#EFE9E0] via-[#E5EDE8] to-[#F4E8E1] border border-sand p-8 sm:p-10 shadow-soft min-h-[420px] sm:min-h-[480px] flex flex-col justify-between">
+                <!-- Minimalist Decorative SVG Botanical Branch -->
+                <svg class="absolute -right-6 -top-4 w-56 h-56 text-sage/20 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                  <path d="M160 10C130 60 100 100 60 190" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="122" cy="52" rx="18" ry="8" transform="rotate(-35 122 52)" fill="currentColor"/>
+                  <ellipse cx="145" cy="78" rx="20" ry="9" transform="rotate(20 145 78)" fill="currentColor"/>
+                  <ellipse cx="95" cy="95" rx="22" ry="10" transform="rotate(-40 95 95)" fill="currentColor"/>
+                  <ellipse cx="118" cy="126" rx="19" ry="9" transform="rotate(15 118 126)" fill="currentColor"/>
+                  <ellipse cx="76" cy="145" rx="18" ry="8" transform="rotate(-35 76 145)" fill="currentColor"/>
+                </svg>
+
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3.5 py-1 rounded-full bg-white/80 text-charcoal text-xs font-medium backdrop-blur-sm border border-white">
+                    Four Curated Origins
+                  </span>
+                  <span class="w-9 h-9 rounded-full bg-white/80 flex items-center justify-center text-blush-dark">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Stylized Minimalist Product Silhouette Cards -->
+                <div class="relative z-10 my-8 flex items-end justify-center gap-4">
+                  <!-- Bottle 1: Serum -->
+                  <div class="flex flex-col items-center">
+                    <div class="w-4 h-3 rounded-t bg-charcoal/80"></div>
+                    <div class="w-2.5 h-3 bg-white/90"></div>
+                    <div class="w-16 h-24 rounded-2xl bg-white/85 border border-white shadow-sm flex flex-col items-center justify-center p-2 backdrop-blur-sm">
+                      <span class="text-[8px] tracking-widest uppercase text-sage font-semibold">K-Beauty</span>
+                      <div class="w-8 h-[1px] bg-sage/30 my-1.5"></div>
+                      <span class="font-serif text-[10px] text-charcoal text-center leading-tight">Centella Drop</span>
+                    </div>
+                  </div>
+
+                  <!-- Bottle 2: Tall Essence -->
+                  <div class="flex flex-col items-center -mb-1">
+                    <div class="w-10 h-6 rounded-t-md bg-sage/85"></div>
+                    <div class="w-20 h-36 rounded-2xl bg-ivory/95 border border-white shadow-md flex flex-col items-center justify-center p-2.5">
+                      <span class="text-[8px] tracking-widest uppercase text-blush-dark font-semibold">Cambodia</span>
+                      <div class="w-10 h-[1px] bg-blush/40 my-2"></div>
+                      <span class="font-serif text-xs text-charcoal text-center leading-tight">Lotus &amp; Rice Mist</span>
+                      <span class="text-[8px] text-charcoal-soft mt-2">100 ml</span>
+                    </div>
+                  </div>
+
+                  <!-- Bottle 3: Cream Jar -->
+                  <div class="flex flex-col items-center">
+                    <div class="w-14 h-4 rounded-t-lg bg-blush/85"></div>
+                    <div class="w-16 h-14 rounded-b-2xl rounded-t-sm bg-white/90 border border-white shadow-sm flex flex-col items-center justify-center p-1.5">
+                      <span class="text-[7px] tracking-widest uppercase text-charcoal-soft font-semibold">J &amp; C</span>
+                      <span class="font-serif text-[9px] text-charcoal text-center leading-tight mt-0.5">Dew Balm</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Mini Summary -->
+                <div class="relative z-10 grid grid-cols-3 gap-3 pt-4 border-t border-charcoal/10 text-center">
+                  <div>
+                    <p class="font-serif text-lg font-medium text-charcoal">100%</p>
+                    <p class="text-[11px] text-charcoal-muted">Genuine</p>
+                  </div>
+                  <div class="border-x border-charcoal/10">
+                    <p class="font-serif text-lg font-medium text-charcoal">4 Origins</p>
+                    <p class="text-[11px] text-charcoal-muted">KR • JP • CN • KH</p>
+                  </div>
+                  <div>
+                    <p class="font-serif text-lg font-medium text-charcoal">All Skin</p>
+                    <p class="text-[11px] text-charcoal-muted">Climate-Matched</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- 3. CURATED COLLECTIONS   -->
+    <!-- ======================== -->
+    <section id="collections" class="py-20 lg:py-24 bg-linen/60 border-y border-sand/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-xl">
+            <p class="text-xs uppercase tracking-[0.22em] text-sage font-semibold mb-3">Our Curation</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-charcoal font-normal">Curated Collections</h2>
+            <p class="text-charcoal-muted mt-3 text-sm sm:text-base leading-relaxed">
+              Four distinct beauty philosophies brought together under one roof—hand-selected for gentle efficacy in tropical humidity.
+            </p>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Skincare Collections">
+            <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-sage text-white transition-all cursor-pointer">
+              All
+            </button>
+            <button data-filter="k-beauty" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-muted border border-sand hover:border-sage hover:text-sage transition-all cursor-pointer">
+              K-Beauty
+            </button>
+            <button data-filter="j-beauty" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-muted border border-sand hover:border-sage hover:text-sage transition-all cursor-pointer">
+              J-Beauty
+            </button>
+            <button data-filter="c-beauty" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-muted border border-sand hover:border-sage hover:text-sage transition-all cursor-pointer">
+              C-Beauty
+            </button>
+            <button data-filter="cambodia" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-muted border border-sand hover:border-sage hover:text-sage transition-all cursor-pointer">
+              Cambodian
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Card Collection Grid -->
+        <div id="collections-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Card 1: K-Beauty (Korea) -->
+          <article data-category="k-beauty" class="collection-card rounded-3xl bg-white border border-sand/80 overflow-hidden shadow-card flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-[#E6F0EA] via-[#F2F6F3] to-[#DCE8E1] p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full bg-white/85 text-[11px] font-semibold tracking-wider uppercase text-sage-dark">Korea</span>
+                <span class="text-xs font-medium text-sage-dark/80">01</span>
+              </div>
+              <!-- Botanical Icon -->
+              <svg class="w-16 h-16 text-sage/35 absolute -right-2 -bottom-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="32" cy="32" r="24"/>
+                <path d="M32 14c8 8 10 18 0 36-10-18-8-28 0-36Z"/>
+              </svg>
+              <h3 class="font-serif text-2xl text-charcoal relative z-10">K-Beauty</h3>
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-5">
+              <div>
+                <p class="text-sm text-charcoal-muted leading-relaxed">
+                  Barrier-repair essentials, glass-skin hydration, and soothing centella formulas designed to calm redness and keep skin bouncy.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-full bg-sage-light text-sage-dark text-[11px] font-medium">Centella</span>
+                  <span class="px-2.5 py-1 rounded-full bg-sage-light text-sage-dark text-[11px] font-medium">Glass Skin</span>
+                  <span class="px-2.5 py-1 rounded-full bg-sage-light text-sage-dark text-[11px] font-medium">Barrier Care</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectCollectionForConsultation('K-Beauty (Korea)')" class="inline-flex items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-dark transition-colors group w-fit">
+                <span>Ask about K-Beauty</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: J-Beauty (Japan) -->
+          <article data-category="j-beauty" class="collection-card rounded-3xl bg-white border border-sand/80 overflow-hidden shadow-card flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-[#F3EFE9] via-[#FAF8F5] to-[#E9E2D7] p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full bg-white/85 text-[11px] font-semibold tracking-wider uppercase text-charcoal-muted">Japan</span>
+                <span class="text-xs font-medium text-charcoal-soft">02</span>
+              </div>
+              <!-- Sun / Water Ripple Icon -->
+              <svg class="w-16 h-16 text-charcoal/15 absolute -right-2 -bottom-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="32" cy="32" r="10"/>
+                <circle cx="32" cy="32" r="18" stroke-dasharray="4 4"/>
+                <circle cx="32" cy="32" r="26" opacity="0.5"/>
+              </svg>
+              <h3 class="font-serif text-2xl text-charcoal relative z-10">J-Beauty</h3>
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-5">
+              <div>
+                <p class="text-sm text-charcoal-muted leading-relaxed">
+                  Minimalist moisture, ultra-gentle cleansers, and featherlight UV protection that leaves zero white cast in the midday sun.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-full bg-linen text-charcoal-muted text-[11px] font-medium">Weightless UV</span>
+                  <span class="px-2.5 py-1 rounded-full bg-linen text-charcoal-muted text-[11px] font-medium">Gentle Cleanse</span>
+                  <span class="px-2.5 py-1 rounded-full bg-linen text-charcoal-muted text-[11px] font-medium">Hydration</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectCollectionForConsultation('J-Beauty (Japan)')" class="inline-flex items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-dark transition-colors group w-fit">
+                <span>Ask about J-Beauty</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: C-Beauty (China) -->
+          <article data-category="c-beauty" class="collection-card rounded-3xl bg-white border border-sand/80 overflow-hidden shadow-card flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-[#F6EBE6] via-[#FAF4F1] to-[#EBDAD1] p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full bg-white/85 text-[11px] font-semibold tracking-wider uppercase text-blush-dark">China</span>
+                <span class="text-xs font-medium text-blush-dark/80">03</span>
+              </div>
+              <!-- Herbal Leaf Icon -->
+              <svg class="w-16 h-16 text-blush/40 absolute -right-2 -bottom-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M16 48c0-20 14-34 34-34 0 20-14 34-34 34Z"/>
+                <path d="M16 48L44 20"/>
+              </svg>
+              <h3 class="font-serif text-2xl text-charcoal relative z-10">C-Beauty</h3>
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-5">
+              <div>
+                <p class="text-sm text-charcoal-muted leading-relaxed">
+                  Botanical extracts, traditional herbal balance, and modern targeted actives crafted to brighten dullness and refine texture.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-full bg-blush-light text-blush-dark text-[11px] font-medium">Botanicals</span>
+                  <span class="px-2.5 py-1 rounded-full bg-blush-light text-blush-dark text-[11px] font-medium">Herbal Balance</span>
+                  <span class="px-2.5 py-1 rounded-full bg-blush-light text-blush-dark text-[11px] font-medium">Brightening</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectCollectionForConsultation('C-Beauty (China)')" class="inline-flex items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-dark transition-colors group w-fit">
+                <span>Ask about C-Beauty</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Local Cambodian Brands -->
+          <article data-category="cambodia" class="collection-card rounded-3xl bg-white border border-sand/80 overflow-hidden shadow-card flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-[#EFECE2] via-[#E8EFEA] to-[#F3E6DE] p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full bg-white/85 text-[11px] font-semibold tracking-wider uppercase text-sage-dark">Cambodia</span>
+                <span class="text-xs font-medium text-sage-dark/80">04</span>
+              </div>
+              <!-- Lotus Petal Icon -->
+              <svg class="w-16 h-16 text-sage/35 absolute -right-1 -bottom-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M32 14c6 9 10 17 10 25a10 10 0 0 1-20 0c0-8 4-16 10-25Z"/>
+                <path d="M32 39c-7 0-14-4-19-10 0 11 6 19 19 19s19-8 19-19c-5 6-12 10-19 10Z"/>
+              </svg>
+              <h3 class="font-serif text-2xl text-charcoal relative z-10">Local Brands</h3>
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between space-y-5">
+              <div>
+                <p class="text-sm text-charcoal-muted leading-relaxed">
+                  Proudly featuring homegrown skincare crafted with local botanicals like lemongrass, turmeric, and nourishing rice water.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-full bg-sage-light text-sage-dark text-[11px] font-medium">Lemongrass</span>
+                  <span class="px-2.5 py-1 rounded-full bg-blush-light text-blush-dark text-[11px] font-medium">Turmeric</span>
+                  <span class="px-2.5 py-1 rounded-full bg-linen text-charcoal-muted text-[11px] font-medium">Rice Water</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectCollectionForConsultation('Local Cambodian Brands')" class="inline-flex items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-dark transition-colors group w-fit">
+                <span>Support Local KH</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- 4. WHY CHOOSE US         -->
+    <!-- ======================== -->
+    <section id="why-us" class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-xs uppercase tracking-[0.22em] text-blush-dark font-semibold mb-3">Our Promise</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-charcoal font-normal">Why Choose Hong Skincare</h2>
+          <p class="text-charcoal-muted mt-3 text-sm sm:text-base">
+            Simple, honest skincare curated with care so you can shop with complete peace of mind.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Feature 1 -->
+          <div class="rounded-3xl bg-white border border-sand/80 p-8 shadow-card hover:border-sage/40 transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-sage-light text-sage flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-charcoal mb-2.5">100% Authentic &amp; Verified</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              Every bottle is sourced directly from trusted distributors and verified brands with genuine batch guarantees—never counterfeits or gray-market stock.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="rounded-3xl bg-white border border-sand/80 p-8 shadow-card hover:border-blush/50 transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-blush-light text-blush-dark flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-charcoal mb-2.5">Climate-Matched Formulas</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              We select breathable, lightweight, non-comedogenic textures that hydrate deeply without feeling sticky or heavy in Cambodia’s tropical humidity.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="rounded-3xl bg-white border border-sand/80 p-8 shadow-card hover:border-sage/40 transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-linen text-charcoal flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-charcoal mb-2.5">For Every Skin Type</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              Whether your skin is sensitive, oily, dry, or combination, we curate balanced routines that support your natural barrier and bring out a calm glow.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- 5. SKIN CONSULTATION CTA -->
+    <!-- ======================== -->
+    <section id="consultation" class="py-20 lg:py-24 bg-gradient-to-b from-linen/70 to-ivory border-t border-sand/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-[32px] bg-white border border-sand shadow-soft overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Left Side: Friendly Invitation & Quick Social Buttons -->
+            <div class="lg:col-span-5 bg-sage text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden">
+              <!-- Subtle decorative circles -->
+              <div class="pointer-events-none absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-white/10"></div>
+              <div class="pointer-events-none absolute top-10 -left-12 w-32 h-32 rounded-full bg-white/5"></div>
+
+              <div class="relative z-10 space-y-5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-xs font-medium tracking-wide">
+                  Free Personalized Advice
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal leading-tight">
+                  Not sure where to start? Let’s chat.
+                </h2>
+                <p class="text-white/85 text-sm sm:text-base leading-relaxed">
+                  Send us a message anytime! Tell us a little about your skin type, current routine, or concerns, and we’ll recommend gentle, honest picks tailored to Cambodia’s weather.
+                </p>
+              </div>
+
+              <!-- Quick Social / Messenger Buttons -->
+              <div class="relative z-10 mt-10 pt-8 border-t border-white/20 space-y-3">
+                <p class="text-xs uppercase tracking-[0.18em] text-white/75 font-medium">Message or Call Us</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                  <a href="tel:+85581428176" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 transition-colors text-sm font-medium cursor-pointer">
+                    <span class="flex items-center gap-2.5">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                      Call Us
+                    </span>
+                    <span class="text-xs text-white/75">081 428 176</span>
+                  </a>
+
+                  <a href="https://t.me/+85581428176" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 transition-colors text-sm font-medium cursor-pointer">
+                    <span class="flex items-center gap-2.5">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                      </svg>
+                      Telegram
+                    </span>
+                    <span class="text-xs text-white/75">+855 81 428 176</span>
+                  </a>
+
+                  <a href="https://www.facebook.com/share/1EVnfysPVA/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 transition-colors text-sm font-medium cursor-pointer">
+                    <span class="flex items-center gap-2.5">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.07 12.46l-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/>
+                      </svg>
+                      Facebook / Messenger
+                    </span>
+                    <span class="text-xs text-white/75">Fast reply</span>
+                  </a>
+
+                  <a href="https://www.instagram.com/lyhong_reborn/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 transition-colors text-sm font-medium cursor-pointer">
+                    <span class="flex items-center gap-2.5">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                      </svg>
+                      Instagram
+                    </span>
+                    <span class="text-xs text-white/75">@lyhong_reborn</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Interactive Consultation Form -->
+            <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12">
+              <h3 class="font-serif text-2xl text-charcoal mb-2">Request a Skin Consultation</h3>
+              <p class="text-sm text-charcoal-muted mb-7">
+                Leave a quick note below and we’ll get back to you with gentle, personalized recommendations.
+              </p>
+
+              <form id="consultation-form" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Name -->
+                  <div>
+                    <label for="user-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-muted mb-2">Your Name</label>
+                    <input
+                      type="text"
+                      id="user-name"
+                      name="name"
+                      required
+                      placeholder="e.g., Sreyneang"
+                      class="w-full px-4 py-3 rounded-2xl bg-ivory border border-sand text-sm text-charcoal placeholder:text-charcoal-soft/70 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all"
+                    />
+                  </div>
+
+                  <!-- Skin Type Dropdown -->
+                  <div>
+                    <label for="skin-type" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-muted mb-2">Skin Type</label>
+                    <select
+                      id="skin-type"
+                      name="skinType"
+                      required
+                      class="w-full px-4 py-3 rounded-2xl bg-ivory border border-sand text-sm text-charcoal focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all"
+                    >
+                      <option value="">Select your skin type</option>
+                      <option value="Oily / Acne-Prone">Oily / Acne-Prone</option>
+                      <option value="Dry / Dehydrated">Dry / Dehydrated</option>
+                      <option value="Combination">Combination</option>
+                      <option value="Sensitive / Redness-Prone">Sensitive / Redness-Prone</option>
+                      <option value="Normal / Dullness">Normal / Dullness</option>
+                      <option value="Not Sure Yet">Not sure yet — help me!</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Message / Concerns -->
+                <div>
+                  <label for="user-message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-muted mb-2">Message or Skin Concerns</label>
+                  <textarea
+                    id="user-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Tell us what you'd love help with (e.g., lightweight sunscreen for humid days, soothing serum, or building a simple routine)..."
+                    class="w-full px-4 py-3 rounded-2xl bg-ivory border border-sand text-sm text-charcoal placeholder:text-charcoal-soft/70 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-sage text-white text-sm font-medium hover:bg-sage-dark transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
+                  >
+                    <span>Send Consultation Request</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"/>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                  </button>
+                  <span class="text-xs text-charcoal-soft">We typically reply within a few hours.</span>
+                </div>
+              </form>
+
+              <!-- Inline Confirmation Banner (shown after submit) -->
+              <div id="form-success-banner" class="hidden mt-6 p-4 rounded-2xl bg-sage-light border border-sage/30 flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-sage text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-sage-dark">Thank you for reaching out!</p>
+                  <p id="form-success-text" class="text-xs text-charcoal-muted mt-0.5 leading-relaxed">
+                    We received your skin consultation note and will reply soon with tailored recommendations.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== -->
+  <!-- 6. FOOTER                -->
+  <!-- ======================== -->
+  <footer class="bg-charcoal text-ivory/90 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Note -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-sage-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c2.5 3.5 4 7 4 10a4 4 0 0 1-8 0c0-3 1.5-6.5 4-10Z"/>
+                <path d="M12 13c-2.5 0-5.5-1.5-8-4 0 4.5 2.5 8 8 8s8-3.5 8-8c-2.5 2.5-5.5 4-8 4Z"/>
+                <path d="M4 20h16"/>
+              </svg>
+            </div>
+            <span class="font-serif text-2xl tracking-tight text-white">Hong Skincare</span>
+          </div>
+          <p class="text-sm text-ivory/70 leading-relaxed max-w-sm">
+        <!-- Location & Contact Note -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs uppercase tracking-[0.2em] text-ivory/50 font-semibold">Contact &amp; Location</h4>
+          <p class="text-sm text-ivory/80 flex items-center gap-2">
+            <svg class="w-4 h-4 text-blush flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Phnom Penh, Cambodia
+          </p>
+          <p class="text-sm text-ivory/80 flex items-center gap-2">
+            <svg class="w-4 h-4 text-blush flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:+85581428176" class="hover:text-white transition-colors">081 428 176</a>
+          </p>
+          <p class="text-sm text-ivory/80 flex items-center gap-2">
+            <svg class="w-4 h-4 text-blush flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.07 12.46l-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/>
+            </svg>
+            <a href="https://www.facebook.com/share/1EVnfysPVA/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Facebook / Messenger</a>
+          </p>
+          <p class="text-sm text-ivory/80 flex items-center gap-2">
+            <svg class="w-4 h-4 text-blush flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            <a href="https://www.instagram.com/lyhong_reborn/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@lyhong_reborn</a>
+          </p>
+          <p class="text-xs text-ivory/55 leading-relaxed">
+            Same-day delivery available in Phnom Penh &amp; nationwide shipping across Cambodia.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Hashtags & Copyright -->
+      <div class="pt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-ivory/50">
+        <p class="flex flex-wrap gap-x-2.5 gap-y-1">
+          <span>#CambodiaSkincare</span>
+          <span>#PhnomPenhBeauty</span>
+          <span>#KBeautyCambodia</span>
+          <span>#JBeautyCambodia</span>
+          <span>#CBeautyCambodia</span>
+          <span>#SupportLocalCambodia</span>
+          <span>#GlowingSkinKH</span>
+        </p>
+        <p class="flex-shrink-0">&copy; 2026 Lotus &amp; Glow Cambodia. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== -->
+  <!-- TOAST NOTIFICATION       -->
+  <!-- ======================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-charcoal text-ivory text-xs sm:text-sm font-medium shadow-xl border border-white/10">
+      <span class="w-2 h-2 rounded-full bg-sage"></span>
+      <span id="toast-message">Notification</span>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- JAVASCRIPT INTERACTIONS  -->
+  <!-- ======================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // Collection Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const collectionCards = document.querySelectorAll('.collection-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active tab styling
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-sage', 'text-white');
+          b.classList.add('bg-white', 'text-charcoal-muted', 'border', 'border-sand');
+        });
+        btn.classList.add('bg-sage', 'text-white');
+        btn.classList.remove('bg-white', 'text-charcoal-muted', 'border', 'border-sand');
+
+        // Filter cards cleanly
+        collectionCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+            requestAnimationFrame(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            });
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(8px)';
+            setTimeout(() => {
+              if (card.style.opacity === '0') {
+                card.style.display = 'none';
+              }
+            }, 200);
+          }
+        });
+      });
+    });
+
+    // Toast Helper (no native alert/confirm)
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-visible');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('toast-visible');
+      }, 3400);
+    }
+
+    // Pre-fill consultation form when clicking a collection card button
+    function selectCollectionForConsultation(collectionName) {
+      const messageField = document.getElementById('user-message');
+      const consultationSection = document.getElementById('consultation');
+      messageField.value = `Hi Hong Skincare! I'd love some recommendations from your ${collectionName} collection for my skin type in Cambodia's humid weather.`;
+      consultationSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('user-name').focus();
+      }, 500);
+    }
+
+    // Consultation Form Submission
+    const consultationForm = document.getElementById('consultation-form');
+    const successBanner = document.getElementById('form-success-banner');
+    const successText = document.getElementById('form-success-text');
+
+    consultationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('user-name').value.trim();
+      const skinType = document.getElementById('skin-type').value;
+
+      if (!name || !skinType) {
+        showToast('Please enter your name and select your skin type.');
+        return;
+      }
+
+      successText.textContent = `Thank you, ${name}! We received your note for ${skinType} skin and will reply shortly with friendly, personalized recommendations.`;
+      successBanner.classList.remove('hidden');
+      showToast('Consultation request sent successfully!');
+      consultationForm.reset();
+    });
+  </script>
+</body>
+</html>
